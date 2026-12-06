@@ -14,5 +14,25 @@ auth:
     clientIdKey: clientId
     clientSecretKey: clientSecret
 
+# prod renders the NetworkPolicy; dev renders none. global.activeProfile wins.
+activeProfile: prod
+
+# Used only when the active profile is prod. The operator pods get a default deny, then:
+# no ingress (the metrics port stays closed); egress to DNS, the API server (watches and
+# writes Secrets), Traefik (the Infisical API) and extraEgress. No public internet.
+networkPolicy:
+  apiServer:
+    # global.apiServerCidrs wins. Both empty: any address on the port.
+    cidrs: []
+    port: 6443
+  traefik:
+    namespace: traefik
+    podLabels:
+      app.kubernetes.io/name: traefik
+    # Traefik pod port behind the LoadBalancer 443 (the Infisical host).
+    websecurePort: 8443
+  # More egress rules (NetworkPolicy egress rule list).
+  extraEgress: []
+
 # Upstream v0.11.11 defaults match live. hostAPI is supplied in apps/dev.
 secrets-operator: {}

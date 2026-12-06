@@ -36,7 +36,17 @@ No cluster changes are part of this local build.
 | `auth.credentialsRef.namespace` | `infisical` | Credentials Secret namespace. |
 | `auth.credentialsRef.clientIdKey` | `clientId` | Client ID key name only. |
 | `auth.credentialsRef.clientSecretKey` | `clientSecret` | Client secret key name only. |
+| `activeProfile` | `prod` | `prod` renders the NetworkPolicy `<release>`. `dev` renders none. `global.activeProfile` wins. |
+| `networkPolicy.apiServer.cidrs`, `port` | `[]`, `6443` | API server egress. `global.apiServerCidrs` wins. Both empty: any address on the port. |
+| `networkPolicy.traefik.*` | `traefik`, `app.kubernetes.io/name: traefik`, `websecurePort: 8443` | Traefik pods: the egress path to the Infisical API. |
+| `networkPolicy.extraEgress` | `[]` | More egress rules (NetworkPolicy egress rule list). |
 | `secrets-operator` | `{}` | Values passed to upstream without template changes. |
+
+With the `prod` profile, the operator pods get a default deny, then egress to DNS,
+the API server, Traefik 8443 (the Infisical API) and `networkPolicy.extraEgress`.
+There is no ingress (the metrics port stays closed) and no public internet. The
+pods already meet Pod Security `restricted`. The ServiceAccount token stays, because
+the operator watches its resources and writes Secrets through the API.
 
 ## Namespace admin rights
 
