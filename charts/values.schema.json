@@ -2,9 +2,43 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
   "additionalProperties": false,
-  "required": ["connection", "auth", "secrets-operator"],
+  "required": ["activeProfile", "networkPolicy", "connection", "auth", "secrets-operator"],
   "properties": {
-    "global": {"type": "object"},
+    "global": {
+      "type": "object",
+      "properties": {
+        "activeProfile": {"enum": ["prod", "dev"]},
+        "apiServerCidrs": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "activeProfile": {"enum": ["prod", "dev"]},
+    "networkPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["apiServer", "traefik", "extraEgress"],
+      "properties": {
+        "apiServer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cidrs", "port"],
+          "properties": {
+            "cidrs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+            "port": {"type": "integer", "minimum": 1, "maximum": 65535}
+          }
+        },
+        "traefik": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["namespace", "podLabels", "websecurePort"],
+          "properties": {
+            "namespace": {"type": "string", "minLength": 1},
+            "podLabels": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string"}},
+            "websecurePort": {"type": "integer", "minimum": 1, "maximum": 65535}
+          }
+        },
+        "extraEgress": {"type": "array", "items": {"type": "object"}}
+      }
+    },
     "connection": {
       "type": "object",
       "additionalProperties": false,
