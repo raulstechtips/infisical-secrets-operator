@@ -2,7 +2,7 @@ apiVersion: v2
 name: infisical-secrets-operator
 description: "Infisical secrets operator with the shared connection and universal authentication."
 type: application
-version: 0.2.0-main-b3c2e24-6
+version: 0.2.0-main-2e4924b-7
 appVersion: "v0.11.11"
 dependencies:
   - name: secrets-operator
