@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Set `argo-deploy-targets` and `argo-release-targets` in `project-pipeline-config.yaml`. When `argo-deploy` is on, a `main` build updates `argo/dev/infisical-secrets-operator.yaml` in `cluster-config`; a release opens a `cluster-config` pull request for `argo/prod/infisical-secrets-operator.yaml`. The library no longer uses `project-name` as a default target ([DEVSECOPS-239](https://raulstechtips.atlassian.net/browse/DEVSECOPS-239)).
+
 ### Fixed
 
 ## [0.1.0] - 2026-11-08
