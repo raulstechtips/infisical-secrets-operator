@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+### Changed
+
+### Fixed
+
+## [1.0.0] - 2026-12-26
+
+### Added
+
 - [DEVSECOPS-196](https://raulstechtips.atlassian.net/browse/DEVSECOPS-196)
     - Add a ClusterRole that aggregates to `admin`, so namespace admins such as `jenkins-deployer` can manage namespaced Infisical resources.
 
@@ -26,5 +34,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.0] - 2026-11-08
 
-[Unreleased]: https://github.com/raulstechtips/infisical-secrets-operator/compare/0.1.0...HEAD
+[Unreleased]: https://github.com/raulstechtips/infisical-secrets-operator/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/raulstechtips/infisical-secrets-operator/compare/0.1.0...1.0.0
 [0.1.0]: https://github.com/raulstechtips/infisical-secrets-operator/releases/tag/0.1.0
