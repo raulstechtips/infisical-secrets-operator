@@ -9,14 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Add a ClusterRole that aggregates to `admin`, so namespace admins such as `jenkins-deployer` can manage namespaced Infisical resources ([DEVSECOPS-196](https://raulstechtips.atlassian.net/browse/DEVSECOPS-196)).
-- Add `activeProfile` (default `prod`, `global.activeProfile` wins). With `prod`, the NetworkPolicy `<release>` denies all traffic to and from the operator pods, then allows egress to DNS, the API server, Traefik (the Infisical API) and `networkPolicy.extraEgress` ([DEVSECOPS-235](https://raulstechtips.atlassian.net/browse/DEVSECOPS-235)).
+- [DEVSECOPS-196](https://raulstechtips.atlassian.net/browse/DEVSECOPS-196)
+    - Add a ClusterRole that aggregates to `admin`, so namespace admins such as `jenkins-deployer` can manage namespaced Infisical resources.
+
+- [DEVSECOPS-235](https://raulstechtips.atlassian.net/browse/DEVSECOPS-235)
+    - Add `activeProfile` (default `prod`, `global.activeProfile` wins). With `prod`, the NetworkPolicy `<release>` denies all traffic to and from the operator pods, then allows egress to DNS, the API server, Traefik (the Infisical API) and `networkPolicy.extraEgress`.
 
 ### Changed
 
-- Set `argo-deploy-targets` and `argo-release-targets` in `project-pipeline-config.yaml`. When `argo-deploy` is on, a `main` build updates `argo/dev/infisical-secrets-operator.yaml` in `cluster-config`; a release opens a `cluster-config` pull request for `argo/prod/infisical-secrets-operator.yaml`. The library no longer uses `project-name` as a default target ([DEVSECOPS-239](https://raulstechtips.atlassian.net/browse/DEVSECOPS-239)).
+- [DEVSECOPS-239](https://raulstechtips.atlassian.net/browse/DEVSECOPS-239)
+    - Set `argo-deploy-targets` and `argo-release-targets` in `project-pipeline-config.yaml`. When `argo-deploy` is on, a `main` build updates `argo/dev/infisical-secrets-operator.yaml` in `cluster-config`; a release opens a `cluster-config` pull request for `argo/prod/infisical-secrets-operator.yaml`. The library no longer uses `project-name` as a default target.
 
 ### Fixed
+
+- Hotfix: Fix CHANGELOG and update `jenkins-shared-library` to 1.2.1
 
 ## [0.1.0] - 2026-11-08
 
