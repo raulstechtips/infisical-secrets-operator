@@ -6,5 +6,5 @@ version: 1.1.0-main-b46d1-10
 appVersion: "v0.11.11"
 dependencies:
   - name: secrets-operator
-    version: v0.11.11
+    version: 0.11.22
     repository: https://dl.cloudsmith.io/public/infisical/helm-charts/helm/charts/

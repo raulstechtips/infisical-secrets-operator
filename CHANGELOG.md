@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Dependency updates
+  - Upgrade `jenkins-shared-library` from `1.2.1` to `1.3.0`.
+  - Upgrade the `secrets-operator` chart from `v0.11.11` to `0.11.22`.
+
 ### Fixed
 
 - [DEVSECOPS-31](https://raulstechtips.atlassian.net/browse/DEVSECOPS-31)
