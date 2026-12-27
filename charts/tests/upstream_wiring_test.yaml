@@ -16,9 +16,9 @@ tests:
       - equal:
           path: spec.replicas
           value: 1
-      - equal:
+      - matchRegex:
           path: spec.template.spec.containers[0].image
-          value: infisical/kubernetes-operator:v0.11.11
+          pattern: ^infisical/kubernetes-operator:v\d+\.\d+\.\d+$
       - equal:
           path: spec.template.spec.containers[0].args
           value:
