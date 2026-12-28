@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+### Fixed
+
+## [1.1.0] - 2026-12-28
+
+### Changed
+
 - Dependency updates
   - Upgrade `jenkins-shared-library` from `1.2.1` to `1.3.0`.
   - Upgrade the `secrets-operator` chart from `v0.11.11` to `0.11.22`.
@@ -41,6 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.0] - 2026-11-08
 
-[Unreleased]: https://github.com/raulstechtips/infisical-secrets-operator/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/raulstechtips/infisical-secrets-operator/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/raulstechtips/infisical-secrets-operator/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/raulstechtips/infisical-secrets-operator/compare/0.1.0...1.0.0
 [0.1.0]: https://github.com/raulstechtips/infisical-secrets-operator/releases/tag/0.1.0
